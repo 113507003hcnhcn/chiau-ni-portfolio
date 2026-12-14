@@ -137,6 +137,115 @@
       html { scroll-behavior:auto; }
       *, *::before, *::after { transition:none !important; }
     }
+    
+/* 2027 Calendar Gallery */
+.calendar-card {
+  grid-column: 1 / -1;
+}
+
+.calendar-gallery {
+  margin-top: 24px;
+  width: 100%;
+}
+
+.calendar-image-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f7f1;
+  border-radius: 14px;
+  padding: 20px;
+  min-height: 260px;
+}
+
+.calendar-image-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  max-height: 600px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  color: #526b54;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 2;
+  transition: 0.2s;
+}
+
+.gallery-arrow:hover {
+  background: #dce8d8;
+}
+
+.gallery-arrow.prev {
+  left: 12px;
+}
+
+.gallery-arrow.next {
+  right: 12px;
+}
+
+.calendar-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  color: #637b61;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.calendar-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.gallery-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #d6ded3;
+  cursor: pointer;
+}
+
+.gallery-dot.active {
+  background: #789477;
+  transform: scale(1.35);
+}
+
+@media (max-width: 600px) {
+  .calendar-image-wrap {
+    padding: 12px;
+    min-height: 180px;
+  }
+
+  .calendar-image-wrap img {
+    max-height: 420px;
+  }
+
+  .gallery-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 23px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -285,6 +394,42 @@
   <div class="work-label">CALENDAR · DESSERT · DESIGN</div>
 </article>
 
+
+    </div>
+  </div>
+</section>
+
+
+  <section class="contact" id="contact">
+      <div class="wrap contact-panel">
+        <div>
+          <div class="eyebrow">04 / SAY HELLO</div>
+          <h2>LET'S<br>CONNECT.</h2>
+          <p>期待與你交流，創造更多可能。</p>
+          <p>如果你對我的作品或經歷有興趣，歡迎與我聯繫！</p>
+        </div>
+        <div class="contact-details">
+          <div class="contact-item"><div class="contact-icon">✉</div><div><small>EMAIL</small><a href="mailto:113507003@g.nccu.edu.tw">113507003@g.nccu.edu.tw</a></div></div>
+          <div class="contact-item"><div class="contact-icon">◎</div><div><small>INSTAGRAM</small><a href="https://www.instagram.com/hcnin_?cnvx=MTF2d2JidWJoNTlo" target="_blank" rel="noopener noreferrer">@hcnin_</a></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 CHIAU NI HING · MADE WITH CURIOSITY & CREATIVITY</footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
 <script>
 const calendarImages = [
   { file: "113507003_洪巧倪_cal00.png", name: "COVER / 封面" },
@@ -335,41 +480,5 @@ function goToCalendar(index) {
 
 showCalendar();
 </script>
-
-    </div>
-  </div>
-</section>
-
-
-  <section class="contact" id="contact">
-      <div class="wrap contact-panel">
-        <div>
-          <div class="eyebrow">04 / SAY HELLO</div>
-          <h2>LET'S<br>CONNECT.</h2>
-          <p>期待與你交流，創造更多可能。</p>
-          <p>如果你對我的作品或經歷有興趣，歡迎與我聯繫！</p>
-        </div>
-        <div class="contact-details">
-          <div class="contact-item"><div class="contact-icon">✉</div><div><small>EMAIL</small><a href="mailto:113507003@g.nccu.edu.tw">113507003@g.nccu.edu.tw</a></div></div>
-          <div class="contact-item"><div class="contact-icon">◎</div><div><small>INSTAGRAM</small><a href="https://www.instagram.com/hcnin_?cnvx=MTF2d2JidWJoNTlo" target="_blank" rel="noopener noreferrer">@hcnin_</a></div></div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer>© 2026 CHIAU NI HING · MADE WITH CURIOSITY & CREATIVITY</footer>
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-  </script>
 </body>
 </html>
