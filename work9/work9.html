@@ -1,0 +1,820 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>work9</title><meta name="data-notion-page-icon" content="🍩"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8D%A9%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="436eef48-3a60-8045-8979-ee3dd4b14e6b" class="page sans" data-notion-page-icon="🍩"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🍩"></span></div><h1 class="page-title" dir="auto">work9</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="436eef48-3a60-8033-986f-c309b97bdc6a" class="" dir="auto">作業9｜2027 甜點主題桌曆專案整理</p><h2 id="436eef48-3a60-80a3-ba62-f3fbfa6f297f" class="" dir="auto">一、專案基本設定</h2><ul id="436eef48-3a60-8043-ad5e-ce15f809c834" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品名稱：</strong> 2027 Calendar</li></ul><ul id="436eef48-3a60-8077-937b-c02a71b3920a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題：</strong> 12 個月份 × 12 款經典甜點</li></ul><ul id="436eef48-3a60-8032-b959-d1560f835c22" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>尺寸：</strong> A5</li></ul><ul id="436eef48-3a60-8009-8ad4-e8b62b37fc1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>內容：</strong> 封面＋12 張月份內頁</li></ul><ul id="436eef48-3a60-8063-b87f-ed977cf343e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計方向：</strong> 可愛手繪、復古童趣、清新簡約</li></ul><ul id="436eef48-3a60-805a-a4cd-f80ba952cb9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主要元素：</strong> 甜點插畫、甜點小故事、月份數字、英文月份、月曆、點點背景。</li></ul><hr id="436eef48-3a60-807f-b579-c1cc71dd047b" dir="auto"/><h2 id="436eef48-3a60-804a-a3ad-f5649b735fc3" class="" dir="auto">二、整體視覺設計</h2><h3 id="436eef48-3a60-8085-9c71-fdbf7dfc2ee8" class="" dir="auto">1. 版面配置</h3><p id="436eef48-3a60-801b-be7a-ebf95ca4fa03" class="" dir="auto">參考目前完成的桌曆畫面，每個月份內頁大致包含：</p><ol type="1" id="436eef48-3a60-8008-84ad-d572a0ac8457" class="numbered-list" start="1" dir="auto"><li><strong>甜點插畫：</strong> 放在頁面上方偏左的位置。</li></ol><ol type="1" id="436eef48-3a60-801c-a501-e5ef54406f52" class="numbered-list" start="2" dir="auto"><li><strong>月份數字：</strong> 使用大型數字，放在上方偏右的位置。</li></ol><ol type="1" id="436eef48-3a60-8080-99e3-ef20f0988165" class="numbered-list" start="3" dir="auto"><li><strong>甜點名稱：</strong> 使用英文名稱，搭配簡單的裝飾字體。</li></ol><ol type="1" id="436eef48-3a60-801d-a036-eb62d247979e" class="numbered-list" start="4" dir="auto"><li><strong>甜點小故事：</strong> 放在甜點插畫下方，以短篇文字介紹甜點的歷史、起源或有趣故事。</li></ol><ol type="1" id="436eef48-3a60-802f-a08f-dd38138d4cf8" class="numbered-list" start="5" dir="auto"><li><strong>月份英文：</strong> 使用英文大寫，例如 JANUARY、FEBRUARY。</li></ol><ol type="1" id="436eef48-3a60-80de-9c25-d253481b7bbb" class="numbered-list" start="6" dir="auto"><li><strong>月曆：</strong> 放在頁面下半部，星期一為第一欄。</li></ol><h3 id="436eef48-3a60-803b-a83e-e7ba3f757562" class="" dir="auto">2. 背景與裝飾</h3><ul id="436eef48-3a60-8002-b37a-d036ae8d5a76" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每個月份都使用點點（Polka Dots）作為背景裝飾。</li></ul><ul id="436eef48-3a60-80cc-82ef-fffe4b4f092e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">外圍使用彩色邊框，搭配深色或對比色圓點。</li></ul><ul id="436eef48-3a60-80a7-81fa-e30e4fd28102" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中間保留白色或淡色的主要內容區域。</li></ul><ul id="436eef48-3a60-805c-b4d5-e9015eb214e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以點點作為整套桌曆的共同視覺元素，讓不同月份的配色有所變化，但整體仍然具有一致性。</li></ul><h3 id="436eef48-3a60-8007-9e30-c6531064c80a" class="" dir="auto">3. 四季配色規劃</h3><p id="436eef48-3a60-8037-8b79-e311cead7348" class="" dir="auto">整體配色依照四季變化，讓每個月份有不同的季節氛圍。</p><table id="436eef48-3a60-802f-8b61-fb8406cb0985" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436eef48-3a60-803d-b07a-eac3ae8f1e54" dir="ltr"><th id="=CDV" class="simple-table-header-color simple-table-header">季節</th><th id="\RJO" class="simple-table-header-color simple-table-header">月份</th><th id="@TEC" class="simple-table-header-color simple-table-header">色彩方向</th><th id="^\_h" class="simple-table-header-color simple-table-header">建議顏色</th></tr></thead><tbody><tr id="436eef48-3a60-809f-a5e0-ccf4360b44cc" dir="ltr"><td id="=CDV" class="">春季</td><td id="\RJO" class="">3–5 月</td><td id="@TEC" class="">繽紛、柔和、活潑</td><td id="^\_h" class="">黃色、粉色、淡橘色</td></tr><tr id="436eef48-3a60-8095-8c86-d2076819224f" dir="ltr"><td id="=CDV" class="">夏季</td><td id="\RJO" class="">6–8 月</td><td id="@TEC" class="">清新、自然、有活力</td><td id="^\_h" class="">草綠色、嫩綠色</td></tr><tr id="436eef48-3a60-80e7-bc02-cbb33c26f4bd" dir="ltr"><td id="=CDV" class="">秋季</td><td id="\RJO" class="">9–11 月</td><td id="@TEC" class="">溫暖、成熟、復古</td><td id="^\_h" class="">咖啡色、焦糖色、棕色</td></tr><tr id="436eef48-3a60-802a-9768-cb641b08f667" dir="ltr"><td id="=CDV" class="">冬季</td><td id="\RJO" class="">12–2 月</td><td id="@TEC" class="">沉穩、冷色、深色</td><td id="^\_h" class="">深藍色、灰藍色、深棕色</td></tr></tbody></table><p id="436eef48-3a60-80bd-bd0a-cdb42af614e3" class="" dir="auto"><strong>配色原則：</strong></p><ul id="436eef48-3a60-80f7-9e11-c759e60f5e97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">春天：可以使用比較繽紛的粉色、黃色。</li></ul><ul id="436eef48-3a60-8029-8b56-e8ddac19e65f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">夏天：以草綠色為主要視覺。</li></ul><ul id="436eef48-3a60-804c-97e3-d392e369a36c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">秋天：以咖啡色、焦糖色為主。</li></ul><ul id="436eef48-3a60-8011-abd7-e060edbf2998" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冬天：使用深色、藍色，營造較沉穩的氛圍。</li></ul><ul id="436eef48-3a60-80d5-a26d-c75dea85c8dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">四季配色可以透過邊框、點點、文字顏色等方式呈現。</li></ul><ul id="436eef48-3a60-809f-8eb8-fb2ad0269fdf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內頁中央維持白色或淺色，避免影響文字閱讀。</li></ul><hr id="436eef48-3a60-80bf-b0fb-ce32eb5abd92" dir="auto"/><h2 id="436eef48-3a60-80a0-8067-fc18feee80c7" class="" dir="auto">三、12 個月份與甜點主題</h2><table id="436eef48-3a60-80f3-ae3b-c2927bb1c82f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436eef48-3a60-8056-b0d6-f5d24aab1836" dir="ltr"><th id="v{J;" class="simple-table-header-color simple-table-header">月份</th><th id="lMRr" class="simple-table-header-color simple-table-header">甜點中文名稱</th><th id="Si_Y" class="simple-table-header-color simple-table-header">英文名稱</th></tr></thead><tbody><tr id="436eef48-3a60-806d-85d6-f46a13f65b2f" dir="ltr"><td id="v{J;" class="">1 月</td><td id="lMRr" class="">泡芙</td><td id="Si_Y" class="">Cream Puff</td></tr><tr id="436eef48-3a60-80da-aa8d-da89f76cf5e4" dir="ltr"><td id="v{J;" class="">2 月</td><td id="lMRr" class="">提拉米蘇</td><td id="Si_Y" class="">Tiramisu</td></tr><tr id="436eef48-3a60-8001-8b97-c117b093496c" dir="ltr"><td id="v{J;" class="">3 月</td><td id="lMRr" class="">馬卡龍</td><td id="Si_Y" class="">Macaron</td></tr><tr id="436eef48-3a60-8001-99f6-da9bb1da25e5" dir="ltr"><td id="v{J;" class="">4 月</td><td id="lMRr" class="">瑪德蓮</td><td id="Si_Y" class="">Madeleine</td></tr><tr id="436eef48-3a60-803f-a46a-c898971b65a0" dir="ltr"><td id="v{J;" class="">5 月</td><td id="lMRr" class="">帕芙洛娃</td><td id="Si_Y" class="">Pavlova</td></tr><tr id="436eef48-3a60-8000-b440-e38c9d9ec06b" dir="ltr"><td id="v{J;" class="">6 月</td><td id="lMRr" class="">甜甜圈</td><td id="Si_Y" class="">Doughnut</td></tr><tr id="436eef48-3a60-8084-b301-d0494e895702" dir="ltr"><td id="v{J;" class="">7 月</td><td id="lMRr" class="">司康</td><td id="Si_Y" class="">Scone</td></tr><tr id="436eef48-3a60-804e-840d-d3f5c14d2ae2" dir="ltr"><td id="v{J;" class="">8 月</td><td id="lMRr" class="">鬆餅</td><td id="Si_Y" class="">Waffle</td></tr><tr id="436eef48-3a60-803b-8ec4-f9ebbf76019d" dir="ltr"><td id="v{J;" class="">9 月</td><td id="lMRr" class="">可麗露</td><td id="Si_Y" class="">Canelé</td></tr><tr id="436eef48-3a60-80cc-8708-edd68b9c7500" dir="ltr"><td id="v{J;" class="">10 月</td><td id="lMRr" class="">蘋果派</td><td id="Si_Y" class="">Apple Pie</td></tr><tr id="436eef48-3a60-8076-ad9e-fed548310921" dir="ltr"><td id="v{J;" class="">11 月</td><td id="lMRr" class="">拿破崙千層酥</td><td id="Si_Y" class="">Mille-feuille</td></tr><tr id="436eef48-3a60-8030-a179-f71739c81001" dir="ltr"><td id="v{J;" class="">12 月</td><td id="lMRr" class="">布朗尼</td><td id="Si_Y" class="">Brownie</td></tr></tbody></table><hr id="436eef48-3a60-801f-b403-fb78f43390ff" dir="auto"/><h2 id="436eef48-3a60-8048-a984-e953a22f595c" class="" dir="auto">四、12 個月份甜點小故事</h2><blockquote id="436eef48-3a60-805c-bf71-d3ff162371a5" class="" dir="auto">文字呈現原則：每個月份都是一篇獨立的小故事，不需要問答、考題或額外的互動形式。以有趣、容易閱讀的方式介紹甜點的起源、歷史或文化特色。</blockquote><h3 id="436eef48-3a60-80c1-954c-d5d99480788f" class="" dir="auto">1 月｜泡芙 Cream Puff</h3><p id="436eef48-3a60-8076-a1d6-d8ac5b7df976" class="" dir="auto"><strong>故事標題：跟著公主遠嫁法國的甜點</strong></p><p id="436eef48-3a60-80ab-8712-c74b0a196081" class="" dir="auto">據傳，16 世紀義大利公主凱薩琳・德・麥地奇嫁給法國國王亨利二世時，帶著糕點師傅一同前往法國。其中一位糕點師 Pantarelli，將義大利的麵糊製作方式帶到法國，製作出早期的 Popelin，後來被認為是現代泡芙的早期雛形。</p><h3 id="436eef48-3a60-8051-88e8-c1457651540f" class="" dir="auto">2 月｜提拉米蘇 Tiramisu</h3><p id="436eef48-3a60-80f2-bceb-fccfa8ce574f" class="" dir="auto"><strong>故事標題：提拉米蘇背後的浪漫故事</strong></p><p id="436eef48-3a60-80b8-a9d8-e531732dfb72" class="" dir="auto">在義大利文中，Tiramisù 有「帶我走」或「讓我振作起來」的意思。流傳著一段浪漫傳說：二戰期間，一位士兵即將出征，妻子便用家中剩餘的食材製作甜點，讓丈夫帶在身上。士兵每次品嚐時，都會想起妻子與家鄉。</p><h3 id="436eef48-3a60-802e-a18f-eeca5aadfe39" class="" dir="auto">3 月｜馬卡龍 Macaron</h3><p id="436eef48-3a60-800a-8767-e2152b028f8d" class="" dir="auto"><strong>故事標題：馬卡龍的華麗變身，原來以前沒有夾心！</strong></p><p id="436eef48-3a60-8062-8e9d-f4856bf1bd5b" class="" dir="auto">馬卡龍的雛形據說來自 16 世紀義大利的杏仁餅，當時是單片的小餅乾，並不是現在常見的雙層夾心形式。傳入法國後，馬卡龍逐漸發展，經過甜點師傅的改良，才成為今日兩片繽紛餅殼夾著香濃內餡的模樣。</p><h3 id="436eef48-3a60-803b-9d96-dc999590f653" class="" dir="auto">4 月｜瑪德蓮 Madeleine</h3><p id="436eef48-3a60-80ef-a109-f90fddd100be" class="" dir="auto"><strong>故事標題：一場宴會意外，誕生了瑪德蓮？</strong></p><p id="436eef48-3a60-808d-a461-c54fd9898a97" class="" dir="auto">據傳，1755 年波蘭國王史坦尼斯瓦夫一世舉辦宴會時，原本的甜點師傅因故離開。後來，一位名叫瑪德蓮・波米耶（Madeleine Paulmier）的仕女臨時代替甜點師，以祖母教導的食譜製作蛋糕，意外受到賓客喜愛，後來便以她的名字命名。</p><h3 id="436eef48-3a60-8078-8474-c15e4e083e6a" class="" dir="auto">5 月｜帕芙洛娃 Pavlova</h3><p id="436eef48-3a60-8095-988a-e06b8fc51232" class="" dir="auto"><strong>故事標題：一場跨越國界的甜點爭奪戰</strong></p><p id="436eef48-3a60-80da-8799-f9eb393c974f" class="" dir="auto">帕芙洛娃是一款外層酥脆、內部柔軟的蛋白霜甜點，名字來自俄羅斯芭蕾舞者 Anna Pavlova。據說她在 1926 年巡演澳洲與紐西蘭後，當地人以她的名字為甜點命名。</p><p id="436eef48-3a60-80d2-ab21-ca257f6e29c3" class="" dir="auto">有趣的是，澳洲與紐西蘭至今都有各自的起源說法。紐西蘭在 1929 年已有接近現代帕芙洛娃的食譜紀錄，而澳洲也有自己的創作故事。</p><h3 id="436eef48-3a60-80c7-bca3-d28dea05bb5c" class="" dir="auto">6 月｜甜甜圈 Doughnut</h3><p id="436eef48-3a60-80da-b8e4-d4d1b5aaddc6" class="" dir="auto"><strong>故事標題：原來以前的甜甜圈沒有洞！</strong></p><p id="436eef48-3a60-80d6-a946-e66127e195c5" class="" dir="auto">甜甜圈的雛形可以追溯到古羅馬時期的油炸麵團，中東與歐洲也曾出現類似的甜食，後來由荷蘭人將相關飲食文化帶到美國。</p><p id="436eef48-3a60-8092-b3d0-f3ad1b75457e" class="" dir="auto">早期的甜甜圈其實沒有洞，而是圓滾滾的麵團。由於油炸時容易出現外層熟了、中心卻還沒熟的情況，後來人們便在麵團中間挖洞，讓它能夠受熱均勻。</p><p id="436eef48-3a60-803d-b2ec-d7542292a736" class="" dir="auto">另外，一戰期間，美國救世軍的女性志願者曾在前線製作甜甜圈慰勞士兵，因此被稱為 Doughnut Girls。</p><h3 id="436eef48-3a60-8016-bc9c-c5c082e95b86" class="" dir="auto">7 月｜司康 Scone</h3><p id="436eef48-3a60-80d9-838d-fd7461ceb3f8" class="" dir="auto"><strong>故事標題：英式下午茶的靈魂，樸實卻迷人！</strong></p><p id="436eef48-3a60-80e5-88e8-e92db51e0a6a" class="" dir="auto">司康是英式下午茶中非常經典的點心，外層微酥、內裡鬆軟，帶有淡淡的奶油與穀物香氣。</p><p id="436eef48-3a60-80e6-a715-c98ce88d8cb6" class="" dir="auto">早期的司康不像現在一顆顆的小麵包，而是用平底鍋煎製的大圓餅，食用前再切成三角形。隨著泡打粉與烤爐逐漸普及，司康才慢慢演變成現代常見的小巧烘焙點心。</p><h3 id="436eef48-3a60-80f3-b70b-e3de613c1071" class="" dir="auto">8 月｜鬆餅 Waffle</h3><p id="436eef48-3a60-8019-bf09-dbd736aff102" class="" dir="auto"><strong>故事標題：原來鬆餅的歷史比比利時還久遠！</strong></p><p id="436eef48-3a60-8095-9c29-f8309b51d746" class="" dir="auto">每次提到鬆餅，總會想到比利時，但其實鬆餅是源自歐洲的傳統點心。它的前身據說是古希臘的點心「奧波利歐斯」，後來在法國演變成「烏布利餅」。</p><p id="436eef48-3a60-80df-806f-fd188a23c223" class="" dir="auto">隨著製作方式改變，人們開始使用帶有格子的鐵板烘烤，才逐漸形成今天熟悉的格子鬆餅。在法語中，鬆餅稱為 Gaufre，早在中世紀就已經是相當受歡迎的點心。</p><p id="436eef48-3a60-80d9-a02b-ea33a5632fa8" class="" dir="auto"><strong>註：</strong> 烏布利餅是用鐵板將麵粉和雞蛋做成的麵糊煎成的圓形點心。</p><h3 id="436eef48-3a60-80bb-9edd-c1eae5b11c2e" class="" dir="auto">9 月｜可麗露 Canelé</h3><p id="436eef48-3a60-808d-8807-da8b38d2a6ad" class="" dir="auto"><strong>故事標題：一顆甜點，竟然有自己的守護騎士團？</strong></p><p id="436eef48-3a60-8096-a10e-f62676c018f9" class="" dir="auto">可麗露是法國波爾多的代表甜點。關於它的誕生，流傳著修女利用葡萄酒釀造後剩餘蛋黃製作點心的故事，不過這個起源傳說並沒有足夠史料證實。</p><p id="436eef48-3a60-8015-971c-dc4c402cf990" class="" dir="auto">真正有趣的是，到了 1985 年，波爾多的甜點師傅們組成了可麗露協會，希望守護這款地方甜點的製作傳統，甚至將名稱的拼法從「Cannelé」改為「Canelé」，讓它擁有更鮮明的地方身分。</p><h3 id="436eef48-3a60-80ed-80f0-fc3c0f707ac5" class="" dir="auto">10 月｜拿破崙千層酥 Mille-feuille</h3><p id="436eef48-3a60-8056-a37c-fcc711169abf" class="" dir="auto"><strong>故事標題：名字叫拿破崙，卻不一定與皇帝有關？</strong></p><p id="436eef48-3a60-80ec-b642-caf427ec5dd4" class="" dir="auto">拿破崙千層酥最迷人的地方，就是層層堆疊的酥皮與滑順奶油餡。在法國，它叫作 Mille-feuille，意思是「千片葉子」，形容酥皮層層堆疊的模樣。</p><p id="436eef48-3a60-80ba-a153-e352f0bc68bc" class="" dir="auto">不過，英文世界常稱它為 Napoleon，這個名稱有一種說法是源自法文 Napolitain，意指「那不勒斯風格」，而非為了紀念法國皇帝拿破崙！</p><h3 id="436eef48-3a60-808c-9dda-fa314cab3296" class="" dir="auto">11 月｜蘋果派 Apple Pie</h3><p id="436eef48-3a60-8094-8aa3-f1fb27b65049" class="" dir="auto"><strong>故事標題：蘋果派不是美國發明的？</strong></p><p id="436eef48-3a60-80ca-964d-f020876f8b42" class="" dir="auto">提到蘋果派，很多人會想到美國家庭、感恩節與溫暖的家常氣氛，但它的歷史其實比美國建國還早！英國早在 1381 年就有蘋果派食譜的文字紀錄。</p><p id="436eef48-3a60-8011-86db-f1976773721c" class="" dir="auto">後來，隨著歐洲移民前往北美，蘋果派也逐漸融入當地的飲食文化，成為美國家庭的經典甜點，甚至出現了「As American as apple pie」（像蘋果派一樣美國）的說法。</p><p id="436eef48-3a60-8053-bebc-e2c9f57e86c4" class="" dir="auto">原來，蘋果派雖然是美國文化的象徵，卻不是從美國開始的！</p><p id="436eef48-3a60-80a6-924f-c04bd2217036" class="" dir="auto"><strong>註：</strong> 1381 年是英國早期蘋果派食譜的記錄，不代表現代美式蘋果派已在當時定型。</p><h3 id="436eef48-3a60-8060-a2ee-e2849998e6cd" class="" dir="auto">12 月｜布朗尼 Brownie</h3><p id="436eef48-3a60-809d-bd21-ed2519acbf5e" class="" dir="auto">目前已討論布朗尼插畫與月份配置，故事文案尚待確認。</p><hr id="436eef48-3a60-809f-be20-de0183ca0a2b" dir="auto"/><h2 id="436eef48-3a60-806f-b0fa-e6d7a2b9d5c5" class="" dir="auto">五、甜點相關節日整理</h2><p id="436eef48-3a60-803a-95e8-e90e536bd559" class="" dir="auto">以下為先前討論過的甜點紀念日，主要作為桌曆延伸知識或日期標記參考。</p><table id="436eef48-3a60-8041-a570-fdfe90e2677f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436eef48-3a60-8094-ad8f-c2814c50c802" dir="ltr"><th id="S&gt;Hb" class="simple-table-header-color simple-table-header">甜點</th><th id="_?m&lt;" class="simple-table-header-color simple-table-header">相關節日</th><th id="_CXd" class="simple-table-header-color simple-table-header">日期</th></tr></thead><tbody><tr id="436eef48-3a60-8071-a97f-ff56d1f0383c" dir="ltr"><td id="S&gt;Hb" class="">泡芙</td><td id="_?m&lt;" class="">國家泡芙日</td><td id="_CXd" class="">1/2</td></tr><tr id="436eef48-3a60-80cc-8d2e-e2ba563c249a" dir="ltr"><td id="S&gt;Hb" class="">提拉米蘇</td><td id="_?m&lt;" class="">國際提拉米蘇日</td><td id="_CXd" class="">3/21</td></tr><tr id="436eef48-3a60-800c-b2af-e15ce897655d" dir="ltr"><td id="S&gt;Hb" class="">馬卡龍</td><td id="_?m&lt;" class="">國際馬卡龍日</td><td id="_CXd" class="">3/20</td></tr><tr id="436eef48-3a60-8055-a2b4-fad8aebe7f64" dir="ltr"><td id="S&gt;Hb" class="">馬卡龍</td><td id="_?m&lt;" class="">法國馬卡龍日</td><td id="_CXd" class="">5/21</td></tr><tr id="436eef48-3a60-80a6-b22c-d998fec4d995" dir="ltr"><td id="S&gt;Hb" class="">瑪德蓮</td><td id="_?m&lt;" class="">瑪德蓮日</td><td id="_CXd" class="">2/28</td></tr><tr id="436eef48-3a60-8076-8d77-d8927579ef9c" dir="ltr"><td id="S&gt;Hb" class="">帕芙洛娃</td><td id="_?m&lt;" class="">尚無廣泛公認的固定紀念日</td><td id="_CXd" class="">—</td></tr><tr id="436eef48-3a60-8004-b5d1-ea5e736294bf" dir="ltr"><td id="S&gt;Hb" class="">甜甜圈</td><td id="_?m&lt;" class="">國家甜甜圈日</td><td id="_CXd" class="">6 月第一個星期五</td></tr><tr id="436eef48-3a60-80cf-a9bf-e830745c355d" dir="ltr"><td id="S&gt;Hb" class="">司康</td><td id="_?m&lt;" class="">國家司康日</td><td id="_CXd" class="">5/30</td></tr><tr id="436eef48-3a60-80fd-aed0-e545cec333e8" dir="ltr"><td id="S&gt;Hb" class="">鬆餅</td><td id="_?m&lt;" class="">國際鬆餅日</td><td id="_CXd" class="">3/25</td></tr><tr id="436eef48-3a60-804a-a4b8-ef318af124d2" dir="ltr"><td id="S&gt;Hb" class="">鬆餅</td><td id="_?m&lt;" class="">美國國家鬆餅日</td><td id="_CXd" class="">8/24</td></tr><tr id="436eef48-3a60-80f9-82d8-d024cb1bfe09" dir="ltr"><td id="S&gt;Hb" class="">可麗露</td><td id="_?m&lt;" class="">可麗露日</td><td id="_CXd" class="">6/28</td></tr><tr id="436eef48-3a60-80cd-b11f-e465fb6c64d7" dir="ltr"><td id="S&gt;Hb" class="">拿破崙千層酥</td><td id="_?m&lt;" class="">瑞典拿破崙千層酥日</td><td id="_CXd" class="">11/22</td></tr><tr id="436eef48-3a60-80f1-97a0-d7c5daed0d67" dir="ltr"><td id="S&gt;Hb" class="">蘋果派</td><td id="_?m&lt;" class="">國家蘋果派日</td><td id="_CXd" class="">5/13</td></tr><tr id="436eef48-3a60-8067-99d7-d24fb57a03a1" dir="ltr"><td id="S&gt;Hb" class="">布朗尼</td><td id="_?m&lt;" class="">國家布朗尼日</td><td id="_CXd" class="">12/8</td></tr></tbody></table><p id="436eef48-3a60-8019-94ef-c8c1fc0c55d6" class="" dir="auto"><strong>特別日期：</strong></p><ul id="436eef48-3a60-8034-b6ee-cd416380a205" class="bulleted-list" dir="auto"><li style="list-style-type:disc">國家甜甜圈日：每年 6 月第一個星期五。</li></ul><ul id="436eef48-3a60-801e-a7ac-e0ce08042af2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">2027 年的國家甜甜圈日為 6 月 4 日（星期五）。</li></ul><p id="436eef48-3a60-807b-851b-f64dabb12fde" class="" dir="auto"><strong>注意：</strong> 以上多數為民間或飲食文化紀念日，不是正式國定假日。不同來源可能存在日期差異，正式印製前仍需核對。</p><hr id="436eef48-3a60-802e-b171-d1c693e6a893" dir="auto"/><h2 id="436eef48-3a60-80f1-8477-c9ef267b5cf6" class="" dir="auto">六、月曆格式規範</h2><h3 id="436eef48-3a60-80f6-b170-f2d91146915d" class="" dir="auto">1. 星期排列</h3><p id="436eef48-3a60-80d1-993c-e975080f31a3" class="" dir="auto">星期一為第一欄，星期日為最後一欄。</p><table id="436eef48-3a60-8021-aaf9-ef04de1b12af" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436eef48-3a60-8087-b543-f743c5a53ebe" dir="ltr"><th id="atIg" class="simple-table-header-color simple-table-header">星期一</th><th id="wXVk" class="simple-table-header-color simple-table-header">星期二</th><th id=":r}J" class="simple-table-header-color simple-table-header">星期三</th><th id="YXga" class="simple-table-header-color simple-table-header">星期四</th><th id="fQW_" class="simple-table-header-color simple-table-header">星期五</th><th id="d=}_" class="simple-table-header-color simple-table-header">星期六</th><th id="GIFs" class="simple-table-header-color simple-table-header">星期日</th></tr></thead><tbody><tr id="436eef48-3a60-808c-9394-fa572d441ad3" dir="ltr"><td id="atIg" class="">MON</td><td id="wXVk" class="">TUE</td><td id=":r}J" class="">WED</td><td id="YXga" class="">THU</td><td id="fQW_" class="">FRI</td><td id="d=}_" class="">SAT</td><td id="GIFs" class="">SUN</td></tr></tbody></table><h3 id="436eef48-3a60-8066-8953-eab230890790" class="" dir="auto">2. 月曆排版原則</h3><ul id="436eef48-3a60-806c-892e-e4f0f07daa0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">星期使用英文大寫縮寫。</li></ul><ul id="436eef48-3a60-80df-bbcc-dea86c306217" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期依照星期一至星期日排列。</li></ul><ul id="436eef48-3a60-8078-a18f-d0f31864a6c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不特別標示國定假日或一般節日，因為這份桌曆主要是 2027 年整體月曆總覽。</li></ul><ul id="436eef48-3a60-80d6-93f1-e9829e0cd62f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期數字盡量使用等寬數字（Tabular Figures），避免數字 1 與其他數字的寬度不同，造成視覺不整齊。</li></ul><ul id="436eef48-3a60-8025-b46f-f37fa994190d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建議使用兩位數格式，例如 01、02、03。</li></ul><ul id="436eef48-3a60-807f-a87b-e46f2da16e59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每週欄位及行距保持一致。</li></ul><h3 id="436eef48-3a60-80e0-ad0f-f4c65ad53f03" class="" dir="auto">3. 日期數字格式範例</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="436eef48-3a60-8054-894e-d278f5678af9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">       JANUARY 2027
+ MON TUE WED THU FRI SAT SUN
+ --- --- --- ---  01  02  03
+ 04  05  06  07  08  09  10
+ 11  12  13  14  15  16  17
+ 18  19  20  21  22  23  24
+ 25  26  27  28  29  30  31</code></pre><hr id="436eef48-3a60-80a9-b042-da1dfd1d37d6" dir="auto"/><h2 id="436eef48-3a60-80d9-859b-e2762fc6b7f4" class="" dir="auto">七、甜點插畫風格規範</h2><h3 id="436eef48-3a60-80bf-8200-e2e7e02c4e2d" class="" dir="auto">1. 主要參考風格</h3><p id="436eef48-3a60-806b-9f65-f99638a1a2e7" class="" dir="auto">以使用者提供的 sosofly illustration 圖片作為主要視覺參考。</p><p id="436eef48-3a60-80e2-961f-dfdcbf541b21" class="" dir="auto"><strong>風格特色：</strong></p><ul id="436eef48-3a60-802a-b988-d8a245eeee2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可愛、簡約的手繪插畫。</li></ul><ul id="436eef48-3a60-80e3-b241-f65bd483fead" class="bulleted-list" dir="auto"><li style="list-style-type:disc">扁平化、童趣的 Clipart 風格。</li></ul><ul id="436eef48-3a60-80b2-84c5-ef7fa75a6cea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">造型簡化，不需要過多寫實細節。</li></ul><ul id="436eef48-3a60-8030-87d0-fdc8d5449062" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用柔和、低飽和的奶油色與暖色系。</li></ul><ul id="436eef48-3a60-80aa-8fbf-c9f5ccc3e66c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">外框線自然、略微不規則，避免僵硬或過度銳利的邊框。</li></ul><ul id="436eef48-3a60-805c-8fe7-e94ffaaf3c55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以大面積色塊為主。</li></ul><ul id="436eef48-3a60-80ad-a1b7-d239175f1710" class="bulleted-list" dir="auto"><li style="list-style-type:disc">陰影與漸層盡量簡單。</li></ul><ul id="436eef48-3a60-8022-bdfb-f8d8f99dec1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留輕微手繪紙感，但不要變成厚重水彩或寫實粉彩。</li></ul><h3 id="436eef48-3a60-804e-936f-f7882a4d1292" class="" dir="auto">2. 插畫生成規格</h3><ul id="436eef48-3a60-802d-a2f2-ed85efe1c57a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每款甜點獨立生成。</li></ul><ul id="436eef48-3a60-801e-b5e2-e40b6f30df90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">需要去背，使用透明背景。</li></ul><ul id="436eef48-3a60-80eb-9313-d9f1f65bd5a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要文字、標題或裝飾性背景。</li></ul><ul id="436eef48-3a60-8049-b515-ed3e2689daa3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要額外加上黑色背景、光暈或棋盤格。</li></ul><ul id="436eef48-3a60-80c2-ba44-f722d928e8e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要刻意添加白色粗框或貼紙邊框。</li></ul><ul id="436eef48-3a60-8048-9cde-d34dab693ef7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">甜點本身自然呈現，不要有不自然的外圍輪廓。</li></ul><ul id="436eef48-3a60-8033-be3b-e1a595b08636" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫需適合縮小後放進 A5 月曆版面。</li></ul><h3 id="436eef48-3a60-8080-9cb0-c0736faaa757" class="" dir="auto">3. 已討論的插畫數量與造型</h3><table id="436eef48-3a60-80e8-8dc0-ea885eb78d78" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436eef48-3a60-8072-bf38-cd36f30259c0" dir="ltr"><th id="eIS}" class="simple-table-header-color simple-table-header">甜點</th><th id="onqR" class="simple-table-header-color simple-table-header">插畫需求</th></tr></thead><tbody><tr id="436eef48-3a60-8090-8f28-f380c49d99ca" dir="ltr"><td id="eIS}" class="">泡芙</td><td id="onqR" class="">單顆泡芙</td></tr><tr id="436eef48-3a60-80fe-9c93-d6bc3e823661" dir="ltr"><td id="eIS}" class="">提拉米蘇</td><td id="onqR" class="">單份提拉米蘇</td></tr><tr id="436eef48-3a60-8020-9739-faff95d26af8" dir="ltr"><td id="eIS}" class="">馬卡龍</td><td id="onqR" class="">兩顆，一粉色、一黃色</td></tr><tr id="436eef48-3a60-802f-9edb-f8e33d2c5360" dir="ltr"><td id="eIS}" class="">瑪德蓮</td><td id="onqR" class="">兩顆</td></tr><tr id="436eef48-3a60-8027-90aa-fd29cef92689" dir="ltr"><td id="eIS}" class="">帕芙洛娃</td><td id="onqR" class="">單份甜點</td></tr><tr id="436eef48-3a60-800a-8ecf-c039a4fb81c4" dir="ltr"><td id="eIS}" class="">甜甜圈</td><td id="onqR" class="">甜甜圈插畫</td></tr><tr id="436eef48-3a60-800e-b071-ec437bca72fd" dir="ltr"><td id="eIS}" class="">司康</td><td id="onqR" class="">原味、巧克力豆、莓果口味</td></tr><tr id="436eef48-3a60-80e3-877a-e041949748dd" dir="ltr"><td id="eIS}" class="">鬆餅</td><td id="onqR" class="">兩塊</td></tr><tr id="436eef48-3a60-8057-9d08-d61641a6fbbe" dir="ltr"><td id="eIS}" class="">可麗露</td><td id="onqR" class="">兩顆</td></tr><tr id="436eef48-3a60-8006-b55d-c2bd8777cf86" dir="ltr"><td id="eIS}" class="">蘋果派</td><td id="onqR" class="">完整圓形一整個派，微微俯視</td></tr><tr id="436eef48-3a60-80b8-a98e-d0d9b65de8c7" dir="ltr"><td id="eIS}" class="">拿破崙千層酥</td><td id="onqR" class="">單塊千層酥，草莓與鮮奶油夾層</td></tr><tr id="436eef48-3a60-80bf-ac91-d395eb9ed69c" dir="ltr"><td id="eIS}" class="">布朗尼</td><td id="onqR" class="">一塊布朗尼，上面有微微融化的冰淇淋</td></tr></tbody></table><h2 id="436eef48-3a60-80d5-af2d-d1fa9b8bcb7a" class="" dir="auto">八、整體設計核心</h2><p id="436eef48-3a60-80c7-91e6-fc90eb06e3fd" class="" dir="auto">這本桌曆以 12 款甜點串連一整年的月份，每個月份透過不同的甜點故事，讓使用者在查看日期時，也能認識一段有趣的甜點歷史。</p><p id="436eef48-3a60-8088-9531-cb8c3bb45252" class="" dir="auto">視覺上以手繪甜點插畫、四季色彩與點點背景建立整體一致性；內容則以簡短、自然、有趣的小故事為主，讓桌曆兼具日常使用與閱讀收藏的價值。</p><h2 id="436eef48-3a60-803d-ac3c-ff2dd732b754" class="" dir="auto">九、設計圖檔</h2><figure id="436eef48-3a60-80f2-ae18-c7108d576f1c" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal00.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal00.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal00.png"/></a></figure><figure id="436eef48-3a60-80e3-900e-fd815673cd88" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal01.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal01.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal01.png"/></a></figure><figure id="436eef48-3a60-804e-8a2d-dfa97848a51e" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal02.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal02.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal02.png"/></a></figure><figure id="436eef48-3a60-8033-8795-eedcb4322644" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal03.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal03.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal03.png"/></a></figure><figure id="436eef48-3a60-80ba-9f91-cc6c4593b68e" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal04.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal04.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal04.png"/></a></figure><figure id="436eef48-3a60-80c9-9404-ce6c90805597" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal05.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal05.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal05.png"/></a></figure><figure id="436eef48-3a60-80a2-8210-f5e01ddd887a" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal06.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal06.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal06.png"/></a></figure><figure id="436eef48-3a60-8089-80e6-f7e579b46f78" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal07.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal07.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal07.png"/></a></figure><figure id="436eef48-3a60-8003-aec0-e8e1e86237b5" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal08.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal08.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal08.png"/></a></figure><figure id="436eef48-3a60-80fa-9113-ec5f0b7ea6b5" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal09.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal09.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal09.png"/></a></figure><figure id="436eef48-3a60-8032-a65c-d86d5e3f7918" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal10.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal10.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal10.png"/></a></figure><figure id="436eef48-3a60-8012-ab4f-f30088a76752" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal11.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal11.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal11.png"/></a></figure><figure id="436eef48-3a60-808a-b60d-d936f04b289f" class="image" data-notion-image="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal12.png" dir="ltr"><a href="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal12.png"><img style="width:704.005615234375px" src="113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_cal12.png"/></a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
