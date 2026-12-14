@@ -250,15 +250,91 @@
         <div class="work-label">AI · LEARNING · EXPLORATION</div>
       </article>
 
-      <!-- 桌曆設計：獨立分類 -->
-      <article class="work-card">
-        <div>
-          <div class="work-icon">▤</div>
-          <h3>桌曆設計</h3>
-          <p>2027 Calendar Design<br>以十二款西式甜點為主題，結合故事與日曆的設計作品。</p>
-        </div>
-        <div class="work-label">CALENDAR · DESSERT · DESIGN</div>
-      </article>
+
+      <!-- 桌曆設計：月曆照片畫廊 -->
+<article class="work-card calendar-card">
+  <div>
+    <div class="work-icon">▤</div>
+    <h3>桌曆設計</h3>
+    <p>2027 Calendar Design<br>
+      以十二款西式甜點為主題，結合故事與日曆的設計作品。
+    </p>
+
+    <div class="calendar-gallery">
+      <div class="calendar-image-wrap">
+        <button class="gallery-arrow prev" onclick="changeCalendar(-1)">‹</button>
+
+        <img
+          id="calendar-image"
+          src="work9/113507003_洪巧倪_cal00(封面).png"
+          alt="2027 桌曆封面"
+        >
+
+        <button class="gallery-arrow next" onclick="changeCalendar(1)">›</button>
+      </div>
+
+      <div class="calendar-caption">
+        <span id="calendar-month">COVER / 封面</span>
+        <span id="calendar-count">01 / 13</span>
+      </div>
+
+      <div class="calendar-dots" id="calendar-dots"></div>
+    </div>
+  </div>
+
+  <div class="work-label">CALENDAR · DESSERT · DESIGN</div>
+</article>
+
+<script>
+const calendarImages = [
+  { file: "113507003_洪巧倪_cal00.png", name: "COVER / 封面" },
+  { file: "113507003_洪巧倪_cal01.png", name: "JANUARY / 1月" },
+  { file: "113507003_洪巧倪_cal02.png", name: "FEBRUARY / 2月" },
+  { file: "113507003_洪巧倪_cal03.png", name: "MARCH / 3月" },
+  { file: "113507003_洪巧倪_cal04.png", name: "APRIL / 4月" },
+  { file: "113507003_洪巧倪_cal05.png", name: "MAY / 5月" },
+  { file: "113507003_洪巧倪_cal06.png", name: "JUNE / 6月" },
+  { file: "113507003_洪巧倪_cal07.png", name: "JULY / 7月" },
+  { file: "113507003_洪巧倪_cal08.png", name: "AUGUST / 8月" },
+  { file: "113507003_洪巧倪_cal09.png", name: "SEPTEMBER / 9月" },
+  { file: "113507003_洪巧倪_cal10.png", name: "OCTOBER / 10月" },
+  { file: "113507003_洪巧倪_cal11.png", name: "NOVEMBER / 11月" },
+  { file: "113507003_洪巧倪_cal12.png", name: "DECEMBER / 12月" }
+];
+
+let calendarIndex = 0;
+
+function showCalendar() {
+  const image = document.getElementById("calendar-image");
+  const month = document.getElementById("calendar-month");
+  const count = document.getElementById("calendar-count");
+  const dots = document.getElementById("calendar-dots");
+
+  image.src = "work9/" + calendarImages[calendarIndex].file;
+  image.alt = calendarImages[calendarIndex].name;
+  month.textContent = calendarImages[calendarIndex].name;
+  count.textContent = String(calendarIndex + 1).padStart(2, "0") + " / 13";
+
+  dots.innerHTML = calendarImages.map((item, i) =>
+    `<button class="gallery-dot ${i === calendarIndex ? "active" : ""}"
+      onclick="goToCalendar(${i})"
+      aria-label="切換至${item.name}"></button>`
+  ).join("");
+}
+
+function changeCalendar(direction) {
+  calendarIndex = (calendarIndex + direction + calendarImages.length)
+    % calendarImages.length;
+  showCalendar();
+}
+
+function goToCalendar(index) {
+  calendarIndex = index;
+  showCalendar();
+}
+
+showCalendar();
+</script>
 
     </div>
   </div>
